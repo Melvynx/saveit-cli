@@ -1,7 +1,7 @@
 ---
 name: saveit
-description: "Manage saveit via CLI - {{RESOURCES_LIST}}. Use when user mentions 'saveit' or wants to interact with the saveit API."
-category: {{CATEGORY}}
+description: "Manage SaveIt via CLI - bookmarks. Use when user mentions 'saveit', 'bookmark', 'save link', 'saveit.now', or wants to interact with the SaveIt API."
+category: bookmarks
 ---
 
 # saveit-cli
@@ -28,7 +28,21 @@ saveit-cli auth test
 
 ## Resources
 
-{{RESOURCES_HELP}}
+### bookmarks
+
+| Command | Description |
+|---------|-------------|
+| `saveit-cli bookmarks list --json` | List all bookmarks |
+| `saveit-cli bookmarks list --query "web development" --json` | Search bookmarks by query |
+| `saveit-cli bookmarks list --tags design,ux --limit 5 --json` | Filter by tags with limit |
+| `saveit-cli bookmarks list --types ARTICLE,VIDEO --json` | Filter by content types |
+| `saveit-cli bookmarks list --special UNREAD --limit 10 --json` | Filter by special status |
+| `saveit-cli bookmarks list --cursor <cursor> --json` | Get next page of results |
+| `saveit-cli bookmarks list --fields title,url,tags --json` | Select specific columns |
+| `saveit-cli bookmarks create --url "https://example.com" --json` | Create a bookmark |
+| `saveit-cli bookmarks create --url "https://example.com" --title "Example" --tags dev,web --json` | Create bookmark with metadata |
+| `saveit-cli bookmarks create --url "https://example.com" --type ARTICLE --json` | Create bookmark with type |
+| `saveit-cli bookmarks delete <id> --json` | Delete a bookmark |
 
 ## Global Flags
 
